@@ -44,10 +44,11 @@ fi
 # Horarios por habitacion (opcional): si el usuario deja un fichero de horarios en
 # /config/conga_plans.json, se usa como plans.json del puente. Formato en el repo
 # principal (plans.example.json). Sin el, el resto de controles funcionan igual.
-if [ -f "/config/conga_rooms.json" ]; then
-    cp /config/conga_rooms.json /rooms.json
-    echo "[INFO] Nombres de habitacion cargados de /config/conga_rooms.json"
-fi
+# Room names (Configuration tab, ROOM_1..ROOM_10). Blank = keep default.
+for i in $(seq 1 10); do
+    val=$(jq -r ".ROOM_$i // \"\"" "$CONFIG_PATH")
+    export "ROOM_$i=$val"
+done
 if [ -f "/config/conga_plans.json" ]; then
     cp /config/conga_plans.json /plans.json
     echo "[INFO] Horarios cargados de /config/conga_plans.json"

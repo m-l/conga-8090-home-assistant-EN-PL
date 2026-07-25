@@ -56,6 +56,38 @@ configuration:
   DEFAULT_TWICE:
     name: Domyślne podwójne przejście (x2)
     description: "on = sprząta dwukrotnie, off = jeden przejazd."
+  ROOM_1:
+    name: Nazwa pomieszczenia 1
+    description: >-
+      Pomieszczenia są dopasowywane rosnąco wg id mapy (1. = najniższe id).
+      Zostaw puste, aby zachować domyślną nazwę (np. "Pomieszczenie-1").
+  ROOM_2:
+    name: Nazwa pomieszczenia 2
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_3:
+    name: Nazwa pomieszczenia 3
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_4:
+    name: Nazwa pomieszczenia 4
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_5:
+    name: Nazwa pomieszczenia 5
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_6:
+    name: Nazwa pomieszczenia 6
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_7:
+    name: Nazwa pomieszczenia 7
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_8:
+    name: Nazwa pomieszczenia 8
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_9:
+    name: Nazwa pomieszczenia 9
+    description: Zostaw puste, aby zachować wartość domyślną.
+  ROOM_10:
+    name: Nazwa pomieszczenia 10
+    description: Zostaw puste, aby zachować wartość domyślną.
 
 network:
   9090/tcp: Port, na który łączy się Conga (podszywanie się pod chmurę). Zostaw 9090.

@@ -56,6 +56,38 @@ configuration:
   DEFAULT_TWICE:
     name: Default double pass (x2)
     description: "on = clean twice, off = single pass."
+  ROOM_1:
+    name: Room name 1
+    description: >-
+      Rooms are matched by ascending map-id order (1st = lowest id). Leave
+      blank to keep the numbered default (e.g. "Room-1").
+  ROOM_2:
+    name: Room name 2
+    description: Leave blank to keep the default.
+  ROOM_3:
+    name: Room name 3
+    description: Leave blank to keep the default.
+  ROOM_4:
+    name: Room name 4
+    description: Leave blank to keep the default.
+  ROOM_5:
+    name: Room name 5
+    description: Leave blank to keep the default.
+  ROOM_6:
+    name: Room name 6
+    description: Leave blank to keep the default.
+  ROOM_7:
+    name: Room name 7
+    description: Leave blank to keep the default.
+  ROOM_8:
+    name: Room name 8
+    description: Leave blank to keep the default.
+  ROOM_9:
+    name: Room name 9
+    description: Leave blank to keep the default.
+  ROOM_10:
+    name: Room name 10
+    description: Leave blank to keep the default.
 
 network:
   9090/tcp: Port the Conga connects to (impersonated cloud). Keep at 9090.

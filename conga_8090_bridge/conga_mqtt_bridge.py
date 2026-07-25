@@ -196,21 +196,11 @@ ROOMS_DEFAULT = {
 _room_tr = _STRINGS.get("rooms", {})
 ROOMS = {int(k): v for k, v in _room_tr.items()} or ROOMS_DEFAULT
 
-def load_room_names(path="rooms.json"):
-    """Carga nombres de habitacion personalizados (rooms.json). Opcional."""
-    if not os.path.exists(path):
-        return {}
-    try:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-        rooms = data.get("rooms", data) if isinstance(data, dict) else {}
-        print(f"[ROOMS] {len(rooms)} nombre(s) personalizado(s) cargados de {path}")
-        return {int(k): v for k, v in rooms.items()}
-    except Exception as e:
-        print(f"[ROOMS] error leyendo {path}: {e}")
-        return {}
-
-ROOMS.update(load_room_names())
+_room_ids = sorted(ROOMS.keys())
+for _i, _rid in enumerate(_room_ids[:10], start=1):
+    _val = _env(f"ROOM_{_i}", "").strip()
+    if _val:
+        ROOMS[_rid] = _val
 
 
 
