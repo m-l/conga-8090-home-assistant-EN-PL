@@ -26,13 +26,13 @@
   "cons_filter": "Filtro",
   "cons_dishcloth": "Mopa",
   "rooms": {
-    "10": "Dormitorio",
-    "11": "Baño privado",
-    "12": "Baño",
-    "13": "Cocina",
-    "14": "Dormitorio Principal",
-    "15": "Salón",
-    "16": "Pasillo"
+    "10": "Habitación-1",
+    "11": "Habitación-2",
+    "12": "Habitación-3",
+    "13": "Habitación-4",
+    "14": "Habitación-5",
+    "15": "Habitación-6",
+    "16": "Habitación-7"
   },
   "options": {
     "fan": {

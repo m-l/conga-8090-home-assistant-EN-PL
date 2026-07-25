@@ -26,13 +26,13 @@
   "cons_filter": "Filtr",
   "cons_dishcloth": "Mop",
   "rooms": {
-    "10": "Sypialnia",
-    "11": "Łazienka prywatna",
-    "12": "Łazienka",
-    "13": "Kuchnia",
-    "14": "Sypialnia główna",
-    "15": "Salon",
-    "16": "Korytarz"
+    "10": "Pomieszczenie-1",
+    "11": "Pomieszczenie-2",
+    "12": "Pomieszczenie-3",
+    "13": "Pomieszczenie-4",
+    "14": "Pomieszczenie-5",
+    "15": "Pomieszczenie-6",
+    "16": "Pomieszczenie-7"
   },
   "options": {
     "fan": {

@@ -1,0 +1,12 @@
+{
+  "rooms": {
+    "10": "Kitchen",
+    "11": "Bathroom",
+    "12": "Guest Bathroom",
+    "13": "Living Room",
+    "14": "Bedroom",
+    "15": "Office",
+    "16": "Hallway"
+  },
+  "_comment": "Map IDs (10-16) -> YOUR real room names. Copy this file to /config/conga_rooms.json on your HA instance (any language) to override the numbered defaults."
+}
