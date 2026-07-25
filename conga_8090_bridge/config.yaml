@@ -1,5 +1,5 @@
 name: "Conga 8090 Local Bridge"
-version: "1.2.0"
+version: "1.2.1"
 slug: "conga_8090_local_bridge"
 description: "Puente local y servidor de suplantación para controlar la Conga 8090 Ultra vía MQTT sin nube."
 url: "https://github.com/miguelsg29/conga-8090-home-assistant"
@@ -28,7 +28,7 @@ options:
   MAP_HEAD_ID: ""
   AUTH_JWT: ""
   USE_SYNTHETIC_JWT: true
-  UI_LANG: "es"
+  UI_LANG: "en"
   DEFAULT_FAN: "Normal"
   DEFAULT_WATER: "Medio"
   DEFAULT_MOP: "Estándar"
