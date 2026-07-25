@@ -4,3 +4,5 @@ __pycache__/
 *.pem
 *.log
 plans.json
+.DS_Store
+**/.DS_Store
