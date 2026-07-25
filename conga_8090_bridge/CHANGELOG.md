@@ -1,3 +1,26 @@
+i## [1.2.6] - 2026-07-25
+
+### Added
+- Multi-language entity labels (English, Polish) via a new `UI_LANG` option
+  (`es` / `en` / `pl`, defaults to `es` — no change for existing installs).
+- Translated dropdown option values (suction, water, mop, dock type, cleaning
+  mode) — labels are translated, internal Spanish protocol keys are unchanged,
+  so robot commands are unaffected.
+- Configurable room names: 10 add-on config fields (`ROOM_1`..`ROOM_10`),
+  matched to rooms in ascending map-id order. Leave any field blank to keep
+  the numbered default (`Room-1`, `Habitación-1`, `Pomieszczenie-1`, ...).
+- `DEFAULT_BASE_TYPE` option — the dock-type selector previously had no
+  configurable default and always started as "auto-empty dock".
+- Suction/water/mop/dock-type preferences now persist across add-on restarts
+  and updates (saved to `/data`). Previously every restart silently reset
+  these back to the `DEFAULT_*` config values; now `DEFAULT_*` only seeds the
+  very first run, and your last-picked value is remembered after that.
+
+### Changed
+- `translations/en.yaml` and `translations/pl.yaml` added for the add-on
+  Configuration form (field names/descriptions), alongside the existing
+  Spanish default.
+
 ## 1.2.0
 - Horarios programados por habitación (`setOrder6090`) vía `/config/conga_plans.json`.
 - Control del "no molestar" en HA (interruptor + franja horaria inicio/fin).

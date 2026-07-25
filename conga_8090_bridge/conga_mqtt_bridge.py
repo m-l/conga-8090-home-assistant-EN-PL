@@ -211,12 +211,43 @@ MOP_LEVELS = {"Off": 0, "Estándar": 1, "Fuerte": 2, "Potente": 3}
 
 # Configuracion de limpieza POR DEFECTO (mutable desde HA via selectores).
 # Se aplica antes de setRoomClean. Valores iniciales desde .env o sensatos.
+# ---- Preference persistence (survives add-on restarts/updates) ----
+# Whatever you pick in HA is saved to /data (HA's persistent per-addon
+# storage) and reloaded on the next start. DEFAULT_* options only seed
+# the very first run, before anything has ever been saved.
+PREFS_FILE = "/data/conga_prefs.json"
+
+def load_persisted_prefs():
+    if not os.path.exists(PREFS_FILE):
+        return {}
+    try:
+        with open(PREFS_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:
+        print(f"[PREFS] error leyendo {PREFS_FILE}: {e}")
+        return {}
+
+def save_persisted_prefs():
+    try:
+        data = {"fan": _prefs["fan"], "water": _prefs["water"],
+                "mop": _prefs["mop"], "twice": _prefs["twice"],
+                "base_type": _extra["base_type"]}
+        with open(PREFS_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+    except Exception as e:
+        print(f"[PREFS] error guardando {PREFS_FILE}: {e}")
+
+_persisted_prefs = load_persisted_prefs()
+
 _prefs = {
     "fan": _env("DEFAULT_FAN", "Normal"),       # Off/Eco/Normal/Turbo
     "water": _env("DEFAULT_WATER", "Medio"),    # Off/Bajo/Medio/Alto
     "mop": _env("DEFAULT_MOP", "Estándar"),     # Off/Estándar/Fuerte/Potente
     "twice": _env("DEFAULT_TWICE", "off") == "on",  # doble pasada
 }
+for _k in ("fan", "water", "mop", "twice"):
+    if _k in _persisted_prefs:
+        _prefs[_k] = _persisted_prefs[_k]
 
 
 def apply_prefs():
@@ -490,7 +521,10 @@ _state = {"battery": None, "mode": None, "charge": None, "fault": None,
           "auto_upgrade": None}   # 0/1 (de get_upgrade_config)
 # Ajustes de solo-escritura (no hay lectura fiable): se muestran en HA con estos
 # valores y se actualizan al cambiarlos. base_type: la mayoria trae colector auto.
-_extra = {"turbo_carpet": False, "base_type": "Colector automático", "mode": "Auto"}
+_extra = {"turbo_carpet": False,
+          "base_type": _persisted_prefs.get(
+              "base_type", _env("DEFAULT_BASE_TYPE", "Colector automático")),
+          "mode": "Auto"}
 _mqttc = None
 # Consultas tras conectar: se reintentan en los primeros reportes hasta respuesta
 # (el robot a veces ignora la primera get_* al reconectar).
@@ -983,6 +1017,7 @@ def on_mqtt_message(client, userdata, msg):
             payload = opt_key(key, payload)
             _prefs[key] = payload
             client.publish(f"conga/{NODE}/pref/{key}", opt_label(key, payload), retain=True)
+            save_persisted_prefs()
             # Aplicar el ajuste al robot al instante
             if key == "fan":
                 robot_send_control({"control": "set_preference", "ctrltype": 1,
@@ -1087,6 +1122,7 @@ def on_mqtt_message(client, userdata, msg):
         send_set_pref(17, val)
         _extra["base_type"] = payload
         client.publish(f"conga/{NODE}/base_type", opt_label("base_type", payload), retain=True)
+        save_persisted_prefs()
         print(f"[MQTT] tipo de base -> {payload}")
         return
     # Modo de limpieza (set_mode type/value:4)

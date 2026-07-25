@@ -56,6 +56,12 @@ configuration:
   DEFAULT_TWICE:
     name: Domyślne podwójne przejście (x2)
     description: "on = sprząta dwukrotnie, off = jeden przejazd."
+  DEFAULT_BASE_TYPE:
+    name: Domyślny typ stacji
+    description: >-
+      Ustawia selektor typu stacji tylko przy pierwszym uruchomieniu; później
+      zapamiętywany jest ostatni wybór w HA. Opcje: Base de carga (stacja
+      ładująca) / Colector automático (stacja auto-opróżniania).
   ROOM_1:
     name: Nazwa pomieszczenia 1
     description: >-

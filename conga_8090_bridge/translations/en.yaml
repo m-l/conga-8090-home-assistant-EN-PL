@@ -56,6 +56,12 @@ configuration:
   DEFAULT_TWICE:
     name: Default double pass (x2)
     description: "on = clean twice, off = single pass."
+  DEFAULT_BASE_TYPE:
+    name: Default dock type
+    description: >-
+      Seeds the dock-type selector on first run only; after that, whatever you
+      pick in HA is remembered across restarts. Options: Base de carga
+      (charging base) / Colector automático (auto-empty dock).
   ROOM_1:
     name: Room name 1
     description: >-
