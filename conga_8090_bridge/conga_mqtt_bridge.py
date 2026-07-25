@@ -172,10 +172,15 @@ def T(key, **kw):
 
 print(f"[i18n] idioma de etiquetas: {UI_LANG}")
 
-ROOMS = {
+ROOMS_DEFAULT = {
     10: "Dormitorio", 11: "Baño privado", 12: "Baño", 13: "Cocina",
     14: "Dormitorio Principal", 15: "Salón", 16: "Pasillo",
 }
+# Room names (optionally translated). Falls back to the Spanish defaults if the
+# selected language has no "rooms" table.
+_room_tr = _STRINGS.get("rooms", {})
+ROOMS = {int(k): v for k, v in _room_tr.items()} or ROOMS_DEFAULT
+
 
 # Ajustes: valores confirmados cruzando plan + capturas de la app
 FAN_LEVELS = {"Off": 0, "Eco": 1, "Normal": 2, "Turbo": 3}
