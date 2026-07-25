@@ -32,5 +32,38 @@
     "14": "Master Bedroom",
     "15": "Living Room",
     "16": "Hallway"
+  },
+  "options": {
+    "fan": {
+      "Off": "Off",
+      "Eco": "Eco",
+      "Normal": "Normal",
+      "Turbo": "Turbo"
+    },
+    "water": {
+      "Off": "Off",
+      "Bajo": "Low",
+      "Medio": "Medium",
+      "Alto": "High"
+    },
+    "mop": {
+      "Off": "Off",
+      "Estándar": "Standard",
+      "Fuerte": "Strong",
+      "Potente": "Powerful"
+    },
+    "base_type": {
+      "Base de carga": "Charging Base",
+      "Colector automático": "Auto-empty Dock"
+    },
+    "mode": {
+      "Auto": "Auto",
+      "Limpieza completa": "Full Clean",
+      "Fregado": "Mopping",
+      "Bordes": "Edges",
+      "Espiral": "Spiral",
+      "Espiral cuadrada": "Square Spiral",
+      "Punto": "Spot"
+    }
   }
 }

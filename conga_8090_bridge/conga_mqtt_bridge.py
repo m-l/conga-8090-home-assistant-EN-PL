@@ -162,6 +162,21 @@ def _load_strings(lang):
 
 _STRINGS = _load_strings(UI_LANG)
 
+# --- Option B: translate select option VALUES (display <-> internal key) ---
+_OPT = _STRINGS.get("options", {})
+
+def opt_label(kind, key):
+    """Internal option key (Spanish) -> display label in the current language."""
+    return _OPT.get(kind, {}).get(key, key)
+
+def opt_key(kind, label):
+    """Display label -> internal option key (reverse of opt_label)."""
+    for _k, _v in _OPT.get(kind, {}).items():
+        if _v == label:
+            return _k
+    return label
+
+
 def T(key, **kw):
     """Translated display string; falls back to Spanish, then to the key."""
     s = _STRINGS.get(key, key)
@@ -637,7 +652,7 @@ def mqtt_publish_discovery(client):
             "name": name, "unique_id": f"{UID}_sel_{key}",
             "command_topic": f"conga/{NODE}/pref/{key}/set",
             "state_topic": f"conga/{NODE}/pref/{key}",
-            "options": options,
+            "options": [opt_label(key, o) for o in options],
             "availability_topic": T_AVAIL,
             "payload_available": "online", "payload_not_available": "offline",
             "device": device_ref,
@@ -645,7 +660,7 @@ def mqtt_publish_discovery(client):
         client.publish(f"{DISC_PREFIX}/select/{UID}_sel_{key}/config",
                        json.dumps(selcfg), retain=True)
         # publicar estado inicial
-        client.publish(f"conga/{NODE}/pref/{key}", _prefs[key], retain=True)
+        client.publish(f"conga/{NODE}/pref/{key}", opt_label(key, _prefs[key]), retain=True)
 
     # --- Switch de doble pasada (x2) ---
     swcfg = {
@@ -776,11 +791,11 @@ def mqtt_publish_discovery(client):
     ):
         client.publish(f"{DISC_PREFIX}/select/{UID}_{uid}/config", json.dumps({
             "name": f"Conga {name}", "unique_id": f"{UID}_{uid}",
-            "command_topic": cmd, "state_topic": state, "options": options,
+            "command_topic": cmd, "state_topic": state, "options": [opt_label(uid, o) for o in options],
             "icon": icon, "availability_topic": T_AVAIL,
             "payload_available": "online", "payload_not_available": "offline",
             "device": device_ref}), retain=True)
-        client.publish(state, init, retain=True)
+        client.publish(state, opt_label(uid, init), retain=True)
 
     # Sensores de consumibles (vida de cepillos/filtro/mopa)
     for key, name, icon in (
@@ -958,8 +973,9 @@ def on_mqtt_message(client, userdata, msg):
             client.publish(f"conga/{NODE}/pref/twice", payload, retain=True)
             send_set_pref(3, 1 if _prefs["twice"] else 0)  # x2 real (ctrltype 3)
         elif key in ("fan", "water", "mop"):
+            payload = opt_key(key, payload)
             _prefs[key] = payload
-            client.publish(f"conga/{NODE}/pref/{key}", payload, retain=True)
+            client.publish(f"conga/{NODE}/pref/{key}", opt_label(key, payload), retain=True)
             # Aplicar el ajuste al robot al instante
             if key == "fan":
                 robot_send_control({"control": "set_preference", "ctrltype": 1,
@@ -1056,23 +1072,25 @@ def on_mqtt_message(client, userdata, msg):
         return
     # Tipo de base (ctrltype 17)
     if topic == f"conga/{NODE}/base_type/set":
+        payload = opt_key("base_type", payload)
         val = BASE_TYPES.get(payload)
         if val is None:
             print(f"  [!] tipo de base desconocido: {payload}")
             return
         send_set_pref(17, val)
         _extra["base_type"] = payload
-        client.publish(f"conga/{NODE}/base_type", payload, retain=True)
+        client.publish(f"conga/{NODE}/base_type", opt_label("base_type", payload), retain=True)
         print(f"[MQTT] tipo de base -> {payload}")
         return
     # Modo de limpieza (set_mode type/value:4)
     if topic == f"conga/{NODE}/mode/set":
+        payload = opt_key("mode", payload)
         if payload not in CLEAN_MODES:
             print(f"  [!] modo desconocido: {payload}")
             return
         send_select_mode(payload)
         _extra["mode"] = payload
-        client.publish(f"conga/{NODE}/mode", payload, retain=True)
+        client.publish(f"conga/{NODE}/mode", opt_label("mode", payload), retain=True)
         print(f"[MQTT] modo de limpieza -> {payload}")
         return
     # Comando de la entidad vacuum

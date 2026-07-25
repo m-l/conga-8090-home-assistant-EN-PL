@@ -33,5 +33,38 @@
     "14": "Sypialnia główna",
     "15": "Salon",
     "16": "Korytarz"
+  },
+  "options": {
+    "fan": {
+      "Off": "Off",
+      "Eco": "Eco",
+      "Normal": "Normalny",
+      "Turbo": "Turbo"
+    },
+    "water": {
+      "Off": "Off",
+      "Bajo": "Niski",
+      "Medio": "Średni",
+      "Alto": "Wysoki"
+    },
+    "mop": {
+      "Off": "Off",
+      "Estándar": "Standardowy",
+      "Fuerte": "Mocny",
+      "Potente": "Bardzo mocny"
+    },
+    "base_type": {
+      "Base de carga": "Stacja ładująca",
+      "Colector automático": "Stacja auto-opróżniania"
+    },
+    "mode": {
+      "Auto": "Auto",
+      "Limpieza completa": "Pełne sprzątanie",
+      "Fregado": "Mopowanie",
+      "Bordes": "Krawędzie",
+      "Espiral": "Spirala",
+      "Espiral cuadrada": "Spirala kwadratowa",
+      "Punto": "Punkt"
+    }
   }
 }

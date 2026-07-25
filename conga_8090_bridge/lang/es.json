@@ -33,5 +33,38 @@
     "14": "Dormitorio Principal",
     "15": "Salón",
     "16": "Pasillo"
+  },
+  "options": {
+    "fan": {
+      "Off": "Off",
+      "Eco": "Eco",
+      "Normal": "Normal",
+      "Turbo": "Turbo"
+    },
+    "water": {
+      "Off": "Off",
+      "Bajo": "Bajo",
+      "Medio": "Medio",
+      "Alto": "Alto"
+    },
+    "mop": {
+      "Off": "Off",
+      "Estándar": "Estándar",
+      "Fuerte": "Fuerte",
+      "Potente": "Potente"
+    },
+    "base_type": {
+      "Base de carga": "Base de carga",
+      "Colector automático": "Colector automático"
+    },
+    "mode": {
+      "Auto": "Auto",
+      "Limpieza completa": "Limpieza completa",
+      "Fregado": "Fregado",
+      "Bordes": "Bordes",
+      "Espiral": "Espiral",
+      "Espiral cuadrada": "Espiral cuadrada",
+      "Punto": "Punto"
+    }
   }
 }
