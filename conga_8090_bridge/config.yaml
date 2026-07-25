@@ -28,6 +28,7 @@ options:
   MAP_HEAD_ID: ""
   AUTH_JWT: ""
   USE_SYNTHETIC_JWT: true
+  UI_LANG: "es"
   DEFAULT_FAN: "Normal"
   DEFAULT_WATER: "Medio"
   DEFAULT_MOP: "Estándar"
@@ -47,6 +48,7 @@ schema:
   MAP_HEAD_ID: str?
   AUTH_JWT: str?
   USE_SYNTHETIC_JWT: bool?
+  UI_LANG: list(es|en|pl)?
   DEFAULT_FAN: list(Off|Eco|Normal|Turbo)
   DEFAULT_WATER: list(Off|Bajo|Medio|Alto)
   DEFAULT_MOP: list(Off|Estándar|Fuerte|Potente)

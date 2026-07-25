@@ -11,6 +11,7 @@ RUN pip3 install paho-mqtt --break-system-packages
 
 # Copiar archivos al contenedor
 COPY conga_mqtt_bridge.py /conga_mqtt_bridge.py
+COPY lang/ /lang/
 COPY run.sh /run.sh
 RUN chmod a+x /run.sh
 

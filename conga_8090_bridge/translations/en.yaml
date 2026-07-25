@@ -1,0 +1,61 @@
+configuration:
+  MQTT_HOST:
+    name: MQTT broker IP
+    description: IP of your MQTT broker — usually your Home Assistant IP.
+  MQTT_PORT:
+    name: MQTT port
+    description: Default is 1883.
+  MQTT_USER:
+    name: MQTT username
+    description: Leave empty if your broker allows anonymous connections.
+  MQTT_PASS:
+    name: MQTT password
+    description: Leave empty if your broker allows anonymous connections.
+  ROBOT_DID:
+    name: Robot device ID (did)
+    description: The "id" from the captured auth/login response.
+  ROBOT_USERID:
+    name: Robot binding ID (userId)
+    description: The number inside BIND_LIST from the login response.
+  ROBOT_SN:
+    name: Robot serial number (SN)
+    description: On the sticker under the robot / the SN login field.
+  ROBOT_MAC:
+    name: Robot MAC address
+    description: Format aa:bb:cc:dd:ee:ff — match the robot's own casing.
+  FACTORY_ID:
+    name: Factory ID
+    description: Leave at 1003 unless your capture showed otherwise.
+  PROJECT_TYPE:
+    name: Project type
+    description: Leave at the default unless your capture showed otherwise.
+  LISTEN_PORT:
+    name: Bridge listen port
+    description: Port the robot connects to. Leave at 9090.
+  MAP_HEAD_ID:
+    name: Map head ID (optional)
+    description: Leave empty — auto-detected.
+  AUTH_JWT:
+    name: Auth JWT (optional)
+    description: Leave empty to use a synthetic token (recommended).
+  USE_SYNTHETIC_JWT:
+    name: Use synthetic JWT
+    description: Keep enabled; the robot does not validate the signature.
+  UI_LANG:
+    name: Label language (entities)
+    description: "Language of entity names published to HA: es / en / pl."
+  DEFAULT_FAN:
+    name: Default suction power
+    description: "Options: Off / Eco / Normal / Turbo."
+  DEFAULT_WATER:
+    name: Default water level
+    description: "Options: Off / Bajo (Low) / Medio (Medium) / Alto (High)."
+  DEFAULT_MOP:
+    name: Default mop vibration
+    description: "Options: Off / Estándar (Standard) / Fuerte (Strong) / Potente (Powerful)."
+  DEFAULT_TWICE:
+    name: Default double pass (x2)
+    description: "on = clean twice, off = single pass."
+
+network:
+  9090/tcp: Port the Conga connects to (impersonated cloud). Keep at 9090.

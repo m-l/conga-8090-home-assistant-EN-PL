@@ -139,6 +139,39 @@ SM_HOME = (3, 1)
 SM_HOME_CANCEL = (3, 0)
 
 # Habitaciones del mapa (id -> nombre). Confirmados del mapa decodificado.
+# ==================== i18n (display strings) ====================
+# Added by apply_conga_i18n.py. Translates ONLY entity display names.
+# Protocol/logic keys (FAN_LEVELS/WATER_LEVELS/MOP_LEVELS/BASE_TYPES) are
+# never touched. Uses UI_LANG (not LANG, to avoid clobbering the OS locale).
+UI_LANG = _env("UI_LANG", "es").lower()
+
+def _load_strings(lang):
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lang")
+    out = {}
+    for l in ("es", lang):                       # es = fallback, then overlay
+        p = os.path.join(base, f"{l}.json")
+        if os.path.exists(p):
+            try:
+                with open(p, encoding="utf-8") as f:
+                    data = json.load(f)
+                out.update({k: v for k, v in data.items()
+                            if not k.startswith("_")})
+            except Exception as e:
+                print(f"[i18n] error loading {p}: {e}")
+    return out
+
+_STRINGS = _load_strings(UI_LANG)
+
+def T(key, **kw):
+    """Translated display string; falls back to Spanish, then to the key."""
+    s = _STRINGS.get(key, key)
+    try:
+        return s.format(**kw) if kw else s
+    except Exception:
+        return s
+
+print(f"[i18n] idioma de etiquetas: {UI_LANG}")
+
 ROOMS = {
     10: "Dormitorio", 11: "Baño privado", 12: "Baño", 13: "Cocina",
     14: "Dormitorio Principal", 15: "Salón", 16: "Pasillo",
@@ -547,13 +580,13 @@ def mqtt_publish_discovery(client):
     # --- Sensores adicionales (batería, área, tiempo) ---
     device_ref = {"identifiers": [UID]}
     sensors = [
-        {"name": "Conga Batería", "uid": f"{UID}_bat",
+        {"name": T("battery"), "uid": f"{UID}_bat",
          "topic": T_STATE, "tmpl": "{{ value_json.battery_level }}",
          "unit": "%", "dclass": "battery"},
-        {"name": "Conga Área limpiada", "uid": f"{UID}_area",
+        {"name": T("area_cleaned"), "uid": f"{UID}_area",
          "topic": f"conga/{NODE}/area", "tmpl": "{{ value }}",
          "unit": "m²", "dclass": None},
-        {"name": "Conga Tiempo limpieza", "uid": f"{UID}_time",
+        {"name": T("clean_time"), "uid": f"{UID}_time",
          "topic": f"conga/{NODE}/time", "tmpl": "{{ value }}",
          "unit": "min", "dclass": "duration"},
     ]
@@ -575,7 +608,7 @@ def mqtt_publish_discovery(client):
     # --- Botones de limpieza por habitación ---
     for rid, rname in ROOMS.items():
         bcfg = {
-            "name": f"Limpiar {rname}",
+            "name": T("clean_room", room=rname),
             "unique_id": f"{UID}_room_{rid}",
             "command_topic": f"conga/{NODE}/room_command",
             "payload_press": str(rid),
@@ -590,9 +623,9 @@ def mqtt_publish_discovery(client):
 
     # --- Selectores de configuración (potencia, agua, mopa) ---
     selects = [
-        ("fan", "Conga Potencia succión", list(FAN_LEVELS.keys())),
-        ("water", "Conga Nivel agua", list(WATER_LEVELS.keys())),
-        ("mop", "Conga Vibración mopa", list(MOP_LEVELS.keys())),
+        ("fan", T("suction"), list(FAN_LEVELS.keys())),
+        ("water", T("water"), list(WATER_LEVELS.keys())),
+        ("mop", T("mop"), list(MOP_LEVELS.keys())),
     ]
     for key, name, options in selects:
         selcfg = {
@@ -611,7 +644,7 @@ def mqtt_publish_discovery(client):
 
     # --- Switch de doble pasada (x2) ---
     swcfg = {
-        "name": "Conga Doble pasada (x2)", "unique_id": f"{UID}_twice",
+        "name": T("double_pass"), "unique_id": f"{UID}_twice",
         "command_topic": f"conga/{NODE}/pref/twice/set",
         "state_topic": f"conga/{NODE}/pref/twice",
         "payload_on": "on", "payload_off": "off",
@@ -630,7 +663,7 @@ def mqtt_publish_discovery(client):
     for p in _plans_sched:
         pid = p["id"]
         swcfg = {
-            "name": f"Horario {p.get('name', pid)}",
+            "name": T("schedule_prefix", name=p.get('name', pid)),
             "unique_id": f"{UID}_plan_{pid}",
             "command_topic": f"conga/{NODE}/plan/{pid}/set",
             "state_topic": f"conga/{NODE}/plan/{pid}",
@@ -646,8 +679,8 @@ def mqtt_publish_discovery(client):
                        "on" if p.get("enable", True) else "off", retain=True)
     # Botones de gestion de horarios (solo si hay planes definidos)
     if _plans_sched:
-        for bid, bname, icon in (("sync", "Sincronizar horarios", "mdi:calendar-sync"),
-                                 ("get", "Consultar horarios", "mdi:calendar-search")):
+        for bid, bname, icon in (("sync", T("sched_sync"), "mdi:calendar-sync"),
+                                 ("get", T("sched_get"), "mdi:calendar-search")):
             bcfg = {
                 "name": f"Conga {bname}", "unique_id": f"{UID}_plans_{bid}",
                 "command_topic": f"conga/{NODE}/plans/{bid}",
@@ -662,7 +695,7 @@ def mqtt_publish_discovery(client):
 
     # --- No molestar (set_quiet): interruptor ON/OFF + horas de inicio/fin ---
     qsw = {
-        "name": "Conga No molestar", "unique_id": f"{UID}_quiet",
+        "name": T("do_not_disturb"), "unique_id": f"{UID}_quiet",
         "command_topic": f"conga/{NODE}/quiet/enabled/set",
         "state_topic": f"conga/{NODE}/quiet/enabled",
         "payload_on": "on", "payload_off": "off", "icon": "mdi:sleep",
@@ -672,8 +705,8 @@ def mqtt_publish_discovery(client):
     }
     client.publish(f"{DISC_PREFIX}/switch/{UID}_quiet/config",
                    json.dumps(qsw), retain=True)
-    for part, pname, icon in (("begin", "No molestar inicio", "mdi:weather-night"),
-                              ("end", "No molestar fin", "mdi:weather-sunny")):
+    for part, pname, icon in (("begin", T("quiet_begin"), "mdi:weather-night"),
+                              ("end", T("quiet_end"), "mdi:weather-sunny")):
         tcfg = {
             "name": f"Conga {pname}", "unique_id": f"{UID}_quiet_{part}",
             "command_topic": f"conga/{NODE}/quiet/{part}/set",
@@ -691,7 +724,7 @@ def mqtt_publish_discovery(client):
     # --- Controles adicionales (captura dirigida 16-07-2026) ---
     # Boton: vaciar base (autovaciado manual)
     client.publish(f"{DISC_PREFIX}/button/{UID}_dust/config", json.dumps({
-        "name": "Conga Vaciar base", "unique_id": f"{UID}_dust",
+        "name": T("empty_base"), "unique_id": f"{UID}_dust",
         "command_topic": f"conga/{NODE}/dust_action", "payload_press": "1",
         "icon": "mdi:delete-empty", "availability_topic": T_AVAIL,
         "payload_available": "online", "payload_not_available": "offline",
@@ -699,12 +732,12 @@ def mqtt_publish_discovery(client):
 
     # Interruptores on/off: turbo alfombras, OTA, voz
     for uid, name, cmd, state, icon, init in (
-        ("turbo_carpet", "Turbo en alfombras", f"conga/{NODE}/turbo_carpet/set",
+        ("turbo_carpet", T("turbo_carpet"), f"conga/{NODE}/turbo_carpet/set",
          f"conga/{NODE}/turbo_carpet", "mdi:rug",
          "on" if _extra["turbo_carpet"] else "off"),
-        ("ota", "Actualizaciones automáticas", f"conga/{NODE}/ota/set",
+        ("ota", T("ota_auto"), f"conga/{NODE}/ota/set",
          f"conga/{NODE}/ota", "mdi:cloud-download", None),
-        ("voice", "Voz", f"conga/{NODE}/voice/enabled/set",
+        ("voice", T("voice"), f"conga/{NODE}/voice/enabled/set",
          f"conga/{NODE}/voice/enabled", "mdi:account-voice", None),
     ):
         client.publish(f"{DISC_PREFIX}/switch/{UID}_{uid}/config", json.dumps({
@@ -719,7 +752,7 @@ def mqtt_publish_discovery(client):
 
     # Number: volumen de voz (0-10)
     client.publish(f"{DISC_PREFIX}/number/{UID}_volume/config", json.dumps({
-        "name": "Conga Volumen voz", "unique_id": f"{UID}_volume",
+        "name": T("voice_volume"), "unique_id": f"{UID}_volume",
         "command_topic": f"conga/{NODE}/voice/volume/set",
         "state_topic": f"conga/{NODE}/voice/volume",
         "min": 0, "max": 10, "step": 1, "icon": "mdi:volume-high",
@@ -729,10 +762,10 @@ def mqtt_publish_discovery(client):
 
     # Selectores: tipo de base y modo de limpieza
     for uid, name, cmd, state, options, init, icon in (
-        ("base_type", "Tipo de base", f"conga/{NODE}/base_type/set",
+        ("base_type", T("base_type_label"), f"conga/{NODE}/base_type/set",
          f"conga/{NODE}/base_type", list(BASE_TYPES.keys()),
          _extra["base_type"], "mdi:home-import-outline"),
-        ("mode", "Modo de limpieza", f"conga/{NODE}/mode/set",
+        ("mode", T("clean_mode_label"), f"conga/{NODE}/mode/set",
          f"conga/{NODE}/mode", list(CLEAN_MODES.keys()),
          _extra["mode"], "mdi:broom"),
     ):
@@ -746,10 +779,10 @@ def mqtt_publish_discovery(client):
 
     # Sensores de consumibles (vida de cepillos/filtro/mopa)
     for key, name, icon in (
-        ("main_brush", "Cepillo central", "mdi:broom"),
-        ("side_brush", "Cepillo lateral", "mdi:broom"),
-        ("filter", "Filtro", "mdi:air-filter"),
-        ("dishcloth", "Mopa", "mdi:water"),
+        ("main_brush", T("cons_main_brush"), "mdi:broom"),
+        ("side_brush", T("cons_side_brush"), "mdi:broom"),
+        ("filter", T("cons_filter"), "mdi:air-filter"),
+        ("dishcloth", T("cons_dishcloth"), "mdi:water"),
     ):
         client.publish(f"{DISC_PREFIX}/sensor/{UID}_cons_{key}/config", json.dumps({
             "name": f"Conga {name}", "unique_id": f"{UID}_cons_{key}",

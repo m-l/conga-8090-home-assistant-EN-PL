@@ -1,0 +1,61 @@
+configuration:
+  MQTT_HOST:
+    name: Adres IP brokera MQTT
+    description: IP brokera MQTT — zwykle IP Home Assistant.
+  MQTT_PORT:
+    name: Port MQTT
+    description: Domyślnie 1883.
+  MQTT_USER:
+    name: Nazwa użytkownika MQTT
+    description: Zostaw puste, jeśli broker zezwala na połączenia anonimowe.
+  MQTT_PASS:
+    name: Hasło MQTT
+    description: Zostaw puste, jeśli broker zezwala na połączenia anonimowe.
+  ROBOT_DID:
+    name: ID urządzenia robota (did)
+    description: Wartość "id" z przechwyconej odpowiedzi auth/login.
+  ROBOT_USERID:
+    name: ID powiązania robota (userId)
+    description: Liczba wewnątrz BIND_LIST z odpowiedzi logowania.
+  ROBOT_SN:
+    name: Numer seryjny robota (SN)
+    description: Na naklejce pod robotem / w polu SN logowania.
+  ROBOT_MAC:
+    name: Adres MAC robota
+    description: Format aa:bb:cc:dd:ee:ff — użyj wielkości liter robota.
+  FACTORY_ID:
+    name: ID fabryki
+    description: Zostaw 1003, chyba że przechwycone dane wskazują inaczej.
+  PROJECT_TYPE:
+    name: Typ projektu
+    description: Zostaw wartość domyślną, chyba że dane wskazują inaczej.
+  LISTEN_PORT:
+    name: Port nasłuchu mostka
+    description: Port, na który łączy się robot. Zostaw 9090.
+  MAP_HEAD_ID:
+    name: ID nagłówka mapy (opcjonalne)
+    description: Zostaw puste — wykrywane automatycznie.
+  AUTH_JWT:
+    name: Token JWT (opcjonalny)
+    description: Zostaw puste, aby użyć tokenu syntetycznego (zalecane).
+  USE_SYNTHETIC_JWT:
+    name: Użyj syntetycznego JWT
+    description: Zostaw włączone; robot nie weryfikuje podpisu.
+  UI_LANG:
+    name: Język etykiet (encji)
+    description: "Język nazw encji publikowanych do HA: es / en / pl."
+  DEFAULT_FAN:
+    name: Domyślna siła ssania
+    description: "Opcje: Off / Eco / Normal / Turbo."
+  DEFAULT_WATER:
+    name: Domyślny poziom wody
+    description: "Opcje: Off / Bajo (niski) / Medio (średni) / Alto (wysoki)."
+  DEFAULT_MOP:
+    name: Domyślna wibracja mopa
+    description: "Opcje: Off / Estándar (standard) / Fuerte (mocna) / Potente (bardzo mocna)."
+  DEFAULT_TWICE:
+    name: Domyślne podwójne przejście (x2)
+    description: "on = sprząta dwukrotnie, off = jeden przejazd."
+
+network:
+  9090/tcp: Port, na który łączy się Conga (podszywanie się pod chmurę). Zostaw 9090.

@@ -15,6 +15,7 @@ export PROJECT_TYPE=$(jq -r '.PROJECT_TYPE // "CECOTECCRL350-1001"' $CONFIG_PATH
 export LISTEN_PORT=$(jq -r '.LISTEN_PORT // 9090' $CONFIG_PATH)
 # map_head_id opcional (el puente lo detecta solo; sirve de respaldo)
 export MAP_HEAD_ID=$(jq -r '.MAP_HEAD_ID // ""' $CONFIG_PATH)
+export UI_LANG=$(jq -r '.UI_LANG // "es"' $CONFIG_PATH)
 
 # JWT: opcional. Si se deja vacio (o USE_SYNTHETIC_JWT=true), el puente genera
 # un JWT sintetico sin caducidad (el robot no valida la firma).
